@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Task{% endblock %}
+
+{% block extra_css %}
+    /* Centered Card Style */
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        width: 400px;
+    }
+    
+    /* Form Inputs */
+    input[type="text"], textarea, select {
+        width: 100%; padding: 10px; margin-top: 5px; margin-bottom: 15px;
+        border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box;
+    }
+    
+    /* Buttons */
+    .btn-container { display: flex; gap: 10px; margin-top: 10px; }
+    
+    .save-btn {
+        flex: 1; background-color: #3498db; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: bold;
+    }
+    .cancel-btn {
+        flex: 1; background-color: #e74c3c; color: white; text-align: center; padding: 12px; border-radius: 6px; text-decoration: none; font-weight: bold;
+    }
+{% endblock %}
+
+{% block content %}
+    <div class="centered-container">
+        <div class="card">
+            <h2 style="margin-top: 0; text-align: center; color: #2c3e50;">Edit Task</h2>
+            
+            <form method="POST">
+                {% csrf_token %}
+                
+                <label>Task Title</label>
+                {{ form.title }}
+
+                <label>Description</label>
+                {{ form.description }}
+
+                <label>Status</label>
+                {{ form.status }}
+
+                <label>Priority</label>
+                {{ form.priority }}
+
+                <div class="btn-container">
+                    <a href="{% url 'dashboard' %}" class="cancel-btn">Cancel</a>
+                    <button type="submit" class="save-btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

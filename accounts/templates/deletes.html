@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Task{% endblock %}
+
+{% block content %}
+    <div class="centered-container">
+        <div style="background: white; padding: 40px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; max-width: 400px;">
+            
+            <h2 style="color: #e74c3c;">Delete Task?</h2>
+            <p>Are you sure you want to delete <b>"{{ item.title }}"</b>?</p>
+            <p style="color: gray; font-size: 0.9em;">This action cannot be undone.</p>
+
+            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 25px;">
+                <a href="{% url 'dashboard' %}" style="padding: 10px 20px; background: #95a5a6; color: white; border-radius: 5px; text-decoration: none;">Cancel</a>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <button type="submit" style="padding: 10px 20px; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer;">Yes, Delete</button>
+                </form>
+            </div>
+            
+        </div>
+    </div>
+{% endblock %}

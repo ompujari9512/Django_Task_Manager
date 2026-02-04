@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%); /* Different color for signup */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+            margin: 20px; /* Adds space if screen is small */
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        p {
+            text-align: left;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            background-color: #f9f9f9;
+        }
+
+        input:focus {
+            border-color: #ff758c;
+            outline: none;
+            background-color: #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+
+        .link {
+            margin-top: 20px;
+            display: block;
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+        }
+        
+        /* Hiding standard django help text to keep it clean */
+        .helptext {
+            font-size: 10px;
+            color: #888;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        ul {
+            list-style: none;
+            padding: 0;
+            color: red;
+            font-size: 11px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Create Account</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <p>
+                    <label><b>{{ field.label }}</b></label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small class="helptext">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <div style="color:red; font-size:12px; text-align:left;">{{ error }}</div>
+                    {% endfor %}
+                </p>
+            {% endfor %}
+            <button type="submit">Sign Up</button>
+        </form>
+        <a href="{% url 'login' %}" class="link">Already have an account? <b>Login</b></a>
+    </div>
+
+</body>
+</html>

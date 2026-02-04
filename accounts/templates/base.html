@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Task Manager{% endblock %}</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        
+        body { 
+            margin: 0; 
+            font-family: 'Poppins', sans-serif; 
+            display: flex; 
+            height: 100vh; 
+            background-color: #f4f7f6; 
+        }
+        
+        /* --- SIDEBAR STYLES --- */
+        .sidebar {
+            width: 250px;
+            background-color: #2c3e50;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .task-btn {
+            background-color: #3498db;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: none;
+            width: 100%;
+            transition: 0.3s;
+            text-decoration: none; 
+            display: block;
+            box-sizing: border-box; 
+        }
+        .task-btn:hover { background-color: #2980b9; }
+
+        /* --- CONTENT AREA --- */
+        .content { 
+            flex: 1; 
+            padding: 40px; 
+            overflow-y: auto; 
+            position: relative; /* Helps with positioning content inside */
+        }
+
+        /* --- UTILITY: To center cards in the middle of the content area --- */
+        .centered-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        /* Define specific page styles in child templates if needed */
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2 style="text-align:center; margin-bottom: 30px;">Manager</h2>
+        
+        <a href="{% url 'dashboard' %}" class="task-btn">Dashboard</a>
+        <a href="{% url 'profile' %}" style="margin-bottom: 20px; text-align: center; color: #bdc3c7; text-decoration: none; display: block;">My Profile</a>
+
+        <form action="{% url 'logout' %}" method="post" style="margin-top: auto;">
+            {% csrf_token %}
+            <button type="submit" style="background:none; border:none; color:#bdc3c7; cursor:pointer;">Logout</button>
+        </form>
+    </div>
+
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>
